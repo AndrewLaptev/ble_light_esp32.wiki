@@ -43,3 +43,37 @@ This guide will consider the option of installing **PlatformIO + ESP-IDF + VSCod
    pio run -t menuconfig
    ```
 4. Connect the ESP 32 microcontroller to the computer and select `PlatformIO:Upload`. After compiling and downloading the firmware, the output of its operation will be displayed in the serial output monitor
+
+<!-- DOCUMENTATION -->
+# Modules description
+This section describes the structure of the project, as well as the main functions of the functional modules and the logic of the application in general.
+
+The application is made according to the modular principle. The main application startup code is contained in the file `src/main.c`, in this file there are functions from modules in the folder `lib`.
+
+Config files:
+
+* `Kconfig.projbuild` - contains application-specific settings that can be edited before compilation via the settings menu `pio run -t menuconfig`
+
+* `partitions.csv` - it contains the memory layout in the microcontroller, in this case it is expanded from the standard 1 MB to 2 MB.
+
+* `platformio.ini` - responsible for setting up the entire project, for a more detailed study, refer to the [manual](https://docs.platformio.org/page/projectconf.html)
+
+* `sdkconfig.defaults` - contains the general ESP-IDF settings, which are set by default
+
+## Modules
+This section describes the basic functionality of all modules, without in-depth analysis of all structures and standard features of working with ESP-IDF, FreeRTOS and ESP-32.
+
+### common
+Provides access to the main parameters of the application to other modules, implements the structures necessary for Bluetooth operation, as well as functions for working with GATT and GAP.
+
+### connections
+Implements a database of multiple connections of mobile devices with a microcontroller. Provides full database management: creating and deleting records, changing the values of light modes (brightness and color temperature).
+
+### ledc_control
+Provides interaction with the connected lamp via two PWM channels: one channel for controlling the cold temperature LED, the second channel for controlling the warm temperature LED. Implements a smooth transition between temperature and brightness values.
+
+### service_auth
+Implements the GATT event handler function, which creates the GATT service `Authentication` with the characteristic `Authorization data`. This function processes all events related to reading/writing/indication/notification of authentication characteristics, and it also enters the connection into the database of connections of the `connections` module.
+
+### service_light
+Implements the GATT event handler function, which creates the GATT service `Light manage` with the characteristic `Level of light`. This function processes all events related to reading/writing/indication/notification of authentication characteristics, and it also enters the connection into the database of connections of the `connections` module. The `consensus_light_set` function controls the consensus light mode, i.e. when several users with their own light modes connect to one microcontroller, this function finds the average value between all the consensus modes. When the user disconnects, the consensus is recalculated.
