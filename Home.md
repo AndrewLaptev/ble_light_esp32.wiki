@@ -6,6 +6,10 @@ The structure of interaction between the main function and modules of the applic
 
 # Algorithm
 
+**Input data:** `ACCESS_TOKEN` and `input_brightness/input_color_temp` messages from BLight app
+
+**Output data:** PWM to LED
+
 At startup, the application registers all callback functions (handlers) for Bluetooth stack events, and initializes the connection database and the LED control module. The application simultaneously performs Bluetooth advertising and waits for connections from the BLight mobile application. During the initialization of the connection from BLight, the access token is checked, after which the connection is added to the connection database, where, in addition to the identification information, the light mode selected by the user is also located. If the connection is in the database, then the access token is not checked. As soon as the connection is interrupted, the record from the database is deleted.
 
 The application allows you to service several (up to 5-8) Bluetooth Low Energy connections at once. To regulate the light mode with multiple connections, the consensus method (averaging) between user light modes is used. During the creation or deletion of a new entry in the connection database, a new calculation of the total light mode takes place and its smooth change through the LED control module via PWM.
