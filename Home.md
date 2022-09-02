@@ -77,3 +77,17 @@ Implements the GATT event handler function, which creates the GATT service `Auth
 
 ### service_light
 Implements the GATT event handler function, which creates the GATT service `Light manage` with the characteristic `Level of light`. This function processes all events related to reading/writing/indication/notification of authentication characteristics, and it also enters the connection into the database of connections of the `connections` module. The `consensus_light_set` function controls the consensus light mode, i.e. when several users with their own light modes connect to one microcontroller, this function finds the average value between all the consensus modes. When the user disconnects, the consensus is recalculated.
+
+# Usage
+After installing everything necessary to build and download the application to the microcontroller , immediately before downloading , you should type the command to open the project configuration menu 
+```sh
+pio run -t menuconfig
+```
+and go to the section `BLightESP32 Configuration`. In this section, you can configure all the necessary user parameters:
+- `Device name` - default `ESP_LIGHT_NODE`
+- `Access token` - access token for the BLight application, default `12345`
+- `Max DB connections size` - maximum connections in db, default `5`
+- `MIN color temperature` - minimum color temp on LED, default 2700
+- `MAX color temperature` - maximum color temp on LED, default 6500
+
+After configuring these parameters, at your discretion, run the assembly of the application and upload to the microcontroller, and then connect to it through the BLight application.
