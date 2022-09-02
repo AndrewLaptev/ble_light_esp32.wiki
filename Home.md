@@ -87,7 +87,7 @@ and go to the section `BLightESP32 Configuration`. In this section, you can conf
 - `Device name` - default `ESP_LIGHT_NODE`
 - `Access token` - access token for the BLight application, default `12345`
 - `Max DB connections size` - maximum connections in db, default `5`
-- `MIN color temperature` - minimum color temp on LED, default 2700
-- `MAX color temperature` - maximum color temp on LED, default 6500
+- `MIN color temperature` - minimum color temp on LED, default `2700`
+- `MAX color temperature` - maximum color temp on LED, default `6500`
 
 After configuring these parameters, at your discretion, run the assembly of the application and upload to the microcontroller, and then connect to it through the BLight application.
